@@ -1,0 +1,96 @@
+
+{{personalDetailsForm.value | json}}
+<mat-stepper linear>
+    <!-- step! : personal Detail form  -->
+   <mat-step  [stepControl]="personalDetailsForm">
+      <form [formGroup]="personalDetailsForm" >
+         <ng-template matStepLabel>Personal Details</ng-template>
+<!-- 
+         <mat-form-field appearance="outline">
+
+         </mat-form-field> -->
+         <!-- controls-->
+         <mat-form-field appearance="fill">
+            <mat-label> Name </mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="personalDetailsForm.get('name')?.hasError('required')">
+                Name is required.
+            </mat-error>
+         </mat-form-field>
+
+         <!-- email -->
+         <mat-form-field>
+            <mat-label> email </mat-label>
+            <input matInput formControlName="email">
+            <mat-error>
+                Email is required.
+            </mat-error>
+         </mat-form-field>
+
+         <!-- phone -->
+         <mat-form-field>
+            <mat-label> phone </mat-label>
+            <input matInput formControlName="phone">
+            <mat-error *ngIf="personalDetailsForm.get('phone')?.hasError('required')">
+                phone is required value.
+            </mat-error>
+            <mat-error
+                *ngIf=" personalDetailsForm.get('phone')?.dirty &&
+                personalDetailsForm.get('phone')?.hasError('required')">
+               {{personalDetailsForm.get('phone')?.errors?.['inValidPhoneNumber']}}
+            </mat-error>
+         </mat-form-field>
+
+
+         <!-- date of birth -->
+         <mat-form-field>
+            <mat-label> Date of Birth </mat-label>
+            <input 
+             [matDatepicker]="dobPicker"
+            matInput formControlName="dob">
+            <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+            <mat-datepicker #dobPicker></mat-datepicker>
+            <mat-error *ngIf="personalDetailsForm.get('dob')?.hasError('required')">
+                date of birth is required value.
+            </mat-error>
+
+             <mat-error 
+             *ngIf="personalDetailsForm.get('dob')?.dirty && personalDetailsForm.get('dob')?.hasError('invalidValidDateOfBirth')">
+                {{personalDetailsForm.get('dob')?.errors?.['invalidValidDateOfBirth']}}
+            </mat-error>
+         </mat-form-field>
+
+         <!-- gender -->
+         <mat-form-field>
+            <mat-label> Gender </mat-label>
+            <mat-select formControlName="gender">
+                <mat-option value="female"> Female </mat-option>
+                <mat-option value="male"> male </mat-option>
+                <mat-option value="others"> others </mat-option>
+            </mat-select>
+         </mat-form-field>
+
+                 
+         <!-- marital Status -->
+          <mat-form-field>
+            <mat-label> Marital Status</mat-label>
+            <mat-select formControlName="maritalStatus">
+                <mat-option value="single"> Single </mat-option>
+                <mat-option value="married"> Married </mat-option>
+                <mat-option value="others"> Others </mat-option>
+            </mat-select>
+         </mat-form-field>
+
+         <button mat-raised-button matStepperNext type="button" color="primary"> Submit</button>
+      </form>
+   </mat-step>
+
+   <!-- documentUploadForm -->
+    <mat-step [stepControl]="documentUploadForm">
+      <form [formGroup]="documentUploadForm">
+         <ng-template matStepLabel> Document UploadForm </ng-template>
+
+      </form>
+
+    </mat-step>
+</mat-stepper>
